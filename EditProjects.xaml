@@ -1,0 +1,35 @@
+﻿<Window x:Class="Diplom.EditProjects"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Diplom"
+        mc:Ignorable="d"
+        Title="Добавление и редактирование проектов" Height="450" Width="800" Icon="Image/plus.png" ResizeMode="CanResizeWithGrip">
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Orientation="Vertical" Margin="20">
+        <TextBlock Text="Добавление и редактирование проектов" FontSize="20" FontWeight="Bold" Margin="0,0,0,20" HorizontalAlignment="Center"/>
+
+        <Border BorderBrush="Black" BorderThickness="2" CornerRadius="5" Padding="10">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                <StackPanel Orientation="Vertical" Margin="0,0,10,0">
+                    <TextBlock Text="Наименование" FontSize="16"/>
+                    <TextBlock Text="Место" FontSize="16" Margin="0,10,0,0"/>
+                    <TextBlock Text="Координаты" FontSize="16" Margin="0,10,0,0" Height="27"/>
+                    <TextBlock Text="Ответственный" FontSize="16" Margin="0,10,0,0" Height="27"/>
+                    <TextBlock Text="Должность" FontSize="16" Margin="0,10,0,0" Height="27"/>
+                    <TextBlock Text="Статус" FontSize="16" Margin="0,10,0,0"/>
+                </StackPanel>
+                <StackPanel Orientation="Vertical" Width="200">
+                    <TextBox FontSize="16" Text="{Binding Name}" Margin="0,0,0,10"/>
+                    <TextBox FontSize="16" Text="{Binding Location}" Margin="0,0,0,10"/>
+                    <TextBox FontSize="16" Text="{Binding Coordinates}" Margin="0,0,0,10"/>
+                    <ComboBox FontSize="16" SelectedItem="{Binding Responsible}" DisplayMemberPath="FIO" x:Name="cmboxResponsible" Margin="0,0,0,10"/>
+                    <ComboBox FontSize="16" SelectedItem="{Binding ResponsiblePosition}" DisplayMemberPath="Position" x:Name="cmboxResponsiblePosition" Margin="0,0,0,10"/>
+                    <ComboBox FontSize="16" SelectedItem="{Binding Status}" DisplayMemberPath="StatusCost" x:Name="cmboxStatus" Margin="0,0,0,10"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <Button Content="Сохранить" FontSize="16" x:Name="btnSave" Click="btnSave_Click" Width="200" Height="30" Margin="0,20,0,0"/>
+    </StackPanel>
+</Window>

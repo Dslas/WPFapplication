@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="59618d7297a647649ae1cd9f7a30c417" Name="Diagram1" ZoomLevel="82">
+        <EntityTypeShape EntityType="UchetModel.C__EFMigrationsHistory" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="UchetModel.Costs" Width="1.5" PointX="5.25" PointY="23.25" />
+        <EntityTypeShape EntityType="UchetModel.EquipmentLog" Width="1.5" PointX="12.75" PointY="15" />
+        <EntityTypeShape EntityType="UchetModel.ExecutorCategory" Width="1.5" PointX="5.25" PointY="4.5" />
+        <EntityTypeShape EntityType="UchetModel.Executors" Width="1.5" PointX="7.5" PointY="2.625" />
+        <EntityTypeShape EntityType="UchetModel.ExecutorStatus" Width="1.5" PointX="5.25" PointY="2" />
+        <EntityTypeShape EntityType="UchetModel.PriceEquipment" Width="1.5" PointX="5.25" PointY="19" />
+        <EntityTypeShape EntityType="UchetModel.PriceMaterial" Width="1.5" PointX="5.25" PointY="10.625" />
+        <EntityTypeShape EntityType="UchetModel.PriceWork" Width="1.5" PointX="5.25" PointY="7.25" />
+        <EntityTypeShape EntityType="UchetModel.Projects" Width="1.5" PointX="3" PointY="14.25" />
+        <EntityTypeShape EntityType="UchetModel.Report" Width="1.5" PointX="5.25" PointY="26.75" />
+        <EntityTypeShape EntityType="UchetModel.Responsible" Width="1.5" PointX="5.25" PointY="14.625" />
+        <EntityTypeShape EntityType="UchetModel.ResponsiblePosition" Width="1.5" PointX="0.75" PointY="15" />
+        <EntityTypeShape EntityType="UchetModel.Stage_Equipment" Width="1.5" PointX="9.75" PointY="15" />
+        <EntityTypeShape EntityType="UchetModel.Stage_Material" Width="1.5" PointX="12.75" PointY="11" />
+        <EntityTypeShape EntityType="UchetModel.Stage_Work" Width="1.5" PointX="12.75" PointY="19" />
+        <EntityTypeShape EntityType="UchetModel.Stages" Width="1.5" PointX="7.5" PointY="13.375" />
+        <EntityTypeShape EntityType="UchetModel.Status" Width="1.5" PointX="0.75" PointY="12.125" />
+        <EntityTypeShape EntityType="UchetModel.sysdiagrams" Width="1.5" PointX="0.75" PointY="3.75" />
+        <EntityTypeShape EntityType="UchetModel.WorkCategory" Width="1.5" PointX="3" PointY="7.5" />
+        <EntityTypeShape EntityType="UchetModel.WorkLog" Width="1.5" PointX="9.75" PointY="19" />
+        <EntityTypeShape EntityType="UchetModel.Stage_Executors" Width="1.5" PointX="9.75" PointY="12.125" />
+        <AssociationConnector Association="UchetModel.FK__Затраты__ID_Прое__6D0D32F4" />
+        <AssociationConnector Association="UchetModel.FK_EquipmentLog_PriceEquipment" />
+        <AssociationConnector Association="UchetModel.FK_EquipmentLog_Stages" />
+        <AssociationConnector Association="UchetModel.FK_Executors_ExecutorCategory" />
+        <AssociationConnector Association="UchetModel.FK_Executors_ExecutorStatus" />
+        <AssociationConnector Association="UchetModel.FK_Stage_Executors_Executors" />
+        <AssociationConnector Association="UchetModel.FK_WorkLog_Executors" />
+        <AssociationConnector Association="UchetModel.FK_Stage_Equipment_PriceEquipment" />
+        <AssociationConnector Association="UchetModel.FK_Stages_PriceEquipment" />
+        <AssociationConnector Association="UchetModel.FK_Stage_Material_PriceMaterial" />
+        <AssociationConnector Association="UchetModel.FK_Stages_PriceMaterial" />
+        <AssociationConnector Association="UchetModel.FK_PriceWork_WorkCategory" />
+        <AssociationConnector Association="UchetModel.FK_Stage_Work_PriceWork" />
+        <AssociationConnector Association="UchetModel.FK_Stages_PriceWork" />
+        <AssociationConnector Association="UchetModel.FK_Projects_Responsible1" />
+        <AssociationConnector Association="UchetModel.FK_Projects_ResponsiblePosition1" />
+        <AssociationConnector Association="UchetModel.FK_Projects_Status1" />
+        <AssociationConnector Association="UchetModel.FK_Report_Projects" />
+        <AssociationConnector Association="UchetModel.FK_Stages_Projects" />
+        <AssociationConnector Association="UchetModel.FK_Ответственные_Проекты" />
+        <AssociationConnector Association="UchetModel.FK_Responsible_ResponsiblePosition" />
+        <AssociationConnector Association="UchetModel.FK_Stages_Responsible" />
+        <AssociationConnector Association="UchetModel.FK_Stages_ResponsiblePosition" />
+        <AssociationConnector Association="UchetModel.FK_Stage_Equipment_Stages" />
+        <AssociationConnector Association="UchetModel.FK_Stage_Material_Stages" />
+        <AssociationConnector Association="UchetModel.FK_Stage_Work_Stages" />
+        <AssociationConnector Association="UchetModel.FK_Stages_Status" />
+        <AssociationConnector Association="UchetModel.FK_WorkLog_Stages" />
+        <AssociationConnector Association="UchetModel.FK_Этап_Исполнители_Этапы" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

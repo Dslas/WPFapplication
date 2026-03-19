@@ -1,0 +1,128 @@
+﻿<Window x:Class="Diplom.AnalysisCostsWindow"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:local="clr-namespace:Diplom"
+            xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
+            Title="Анализ затрат" Height="800" Width="1400" ResizeMode="CanResizeWithGrip" Icon="Image/analytics.png">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="300"/>
+        </Grid.RowDefinitions>
+
+        <!-- Фильтры -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10">
+            <Button Content="Выбрать все проекты" Click="SelectAllProjects_Click" Width="200" Margin="5" />
+            <Label Content="Выберите проект:" Margin="5,5,0,5" VerticalAlignment="Center"/>
+            <ComboBox Name="cbProjects" Width="300" SelectionChanged="cbProjects_SelectionChanged" Margin="5" />
+
+            <Label Content="Выберите этап:" Margin="5,5,0,5" VerticalAlignment="Center"/>
+            <ComboBox Name="cbStages" Width="250" Margin="5" SelectionChanged="cbStages_SelectionChanged"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="10">
+            <Label Content="Начальная дата:" Margin="5,5,0,5" VerticalAlignment="Center"/>
+            <DatePicker Name="dpStartDate" Margin="5" Width="150"/>
+
+            <Label Content="Конечная дата:" Margin="5,5,0,5" VerticalAlignment="Center"/>
+            <DatePicker Name="dpEndDate" Margin="5" Width="150"/>
+
+            <Button Content="Применить фильтр" Click="ApplyFilter_Click" Width="120" Margin="5"/>
+            <Button Content="Сбросить фильтры" Click="ResetFilters_Click" Width="120" Margin="5"/>
+        </StackPanel>
+
+        <!-- Кнопки экспорта и сводная информация -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="10">
+            <Button Content="Экспорт в Excel" Name="btnExportExcel" Click="ExportToExcel_Click" Width="120" Margin="5"/>
+            <Button Content="Экспорт в PDF" Name="btnExportPDF" Click="ExportToPDF_Click" Width="120" Margin="5"/>
+
+            <Label Content="Общий бюджет:" Margin="20,5,5,5" FontWeight="Bold"/>
+            <TextBox Name="tbTotalBudget" Width="150" Margin="5" IsReadOnly="True" TextAlignment="Right"/>
+
+            <Label Content="Фактические затраты:" Margin="20,5,5,5" FontWeight="Bold"/>
+            <TextBox Name="tbActualCosts" Width="150" Margin="5" IsReadOnly="True" TextAlignment="Right"/>
+
+            <Label Content="Отклонение:" Margin="20,5,5,5" FontWeight="Bold"/>
+            <TextBox Name="tbDeviation" Width="150" Margin="5" IsReadOnly="True" TextAlignment="Right"/>
+        </StackPanel>
+
+        <!-- Детализация затрат -->
+        <TabControl Grid.Row="3" Margin="10">
+            <TabItem Header="Сводная информация">
+                <DataGrid Name="dgCostsSummary" AutoGenerateColumns="False" Margin="5" 
+                              SelectionChanged="dgCostsSummary_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Этап" Binding="{Binding StageName}" Width="200"/>
+                        <DataGridTextColumn Header="Оборудование" Binding="{Binding EquipmentCost, StringFormat={}{0:N2}}" Width="120"/>
+                        <DataGridTextColumn Header="Работы" Binding="{Binding LaborCost, StringFormat={}{0:N2}}" Width="120"/>
+                        <DataGridTextColumn Header="Материалы" Binding="{Binding MaterialCost, StringFormat={}{0:N2}}" Width="120"/>
+                        <DataGridTextColumn Header="Итого" Binding="{Binding TotalCost, StringFormat={}{0:N2}}" Width="120"/>
+                        <DataGridTextColumn Header="% от бюджета" Binding="{Binding Percentage, StringFormat={}{0:N2}%}" Width="100"/>
+                        <DataGridTextColumn Header="Дата начала" Binding="{Binding StartDate, StringFormat='{}{0:dd.MM.yyyy}'}" Width="100"/>
+                        <DataGridTextColumn Header="Дата окончания" Binding="{Binding EndDate, StringFormat='{}{0:dd.MM.yyyy}'}" Width="100"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+
+            <TabItem Header="Детализация">
+                <DataGrid Name="dgCostDetails" AutoGenerateColumns="False" Margin="5">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Тип" Binding="{Binding CostType}" Width="120"/>
+                        <DataGridTextColumn Header="Наименование" Binding="{Binding Name}" Width="250"/>
+                        <DataGridTextColumn Header="Количество" Binding="{Binding Quantity}" Width="80"/>
+                        <DataGridTextColumn Header="Ед. изм." Binding="{Binding Unit}" Width="80"/>
+                        <DataGridTextColumn Header="Цена за ед." Binding="{Binding UnitPrice, StringFormat={}{0:N2}}" Width="100"/>
+                        <DataGridTextColumn Header="Сумма" Binding="{Binding Total, StringFormat={}{0:N2}}" Width="120"/>
+                        <DataGridTextColumn Header="Поставщик" Binding="{Binding Supplier}" Width="150"/>
+                        <DataGridTextColumn Header="Дата" Binding="{Binding Date, StringFormat='{}{0:dd.MM.yyyy}'}" Width="100"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+        </TabControl>
+
+        <!-- Графики -->
+        <TabControl Grid.Row="4" Margin="10">
+            <TabItem Header="Структура затрат">
+                <lvc:CartesianChart Series="{Binding CostValues}" LegendLocation="Right" Hoverable="True" DataHover="CostChart_OnDataHover">
+                    <lvc:CartesianChart.AxisX>
+                        <lvc:Axis Title="Этапы" Labels="{Binding StageLabels}"/>
+                    </lvc:CartesianChart.AxisX>
+                    <lvc:CartesianChart.AxisY>
+                        <lvc:Axis Title="Сумма, руб." LabelFormatter="{Binding YFormatter}"/>
+                    </lvc:CartesianChart.AxisY>
+                </lvc:CartesianChart>
+            </TabItem>
+
+            <TabItem Header="Динамика затрат">
+                <lvc:CartesianChart LegendLocation="Right">
+                    <lvc:CartesianChart.Series>
+                        <lvc:LineSeries Title="План" Values="{Binding PlannedValues}" Stroke="#2196F3" StrokeThickness="2"
+                                           PointGeometrySize="8" Fill="Transparent"/>
+                        <lvc:LineSeries Title="Факт" Values="{Binding ActualValues}" Stroke="#FF5722" StrokeThickness="2"
+                                           PointGeometrySize="8" Fill="Transparent"/>
+                    </lvc:CartesianChart.Series>
+                    <lvc:CartesianChart.AxisX>
+                        <lvc:Axis Title="Дата" Labels="{Binding DateLabels}"/>
+                    </lvc:CartesianChart.AxisX>
+                    <lvc:CartesianChart.AxisY>
+                        <lvc:Axis Title="Сумма, руб." LabelFormatter="{Binding YFormatter}"/>
+                    </lvc:CartesianChart.AxisY>
+                </lvc:CartesianChart>
+            </TabItem>
+
+            <TabItem Header="Распределение бюджета">
+                <lvc:PieChart Series="{Binding PieValues}" LegendLocation="Right" Hoverable="True" DataClick="PieChart_OnDataClick">
+                    <lvc:PieChart.ChartLegend>
+                        <lvc:DefaultLegend />
+                    </lvc:PieChart.ChartLegend>
+                    <lvc:PieChart.DataTooltip>
+                        <lvc:DefaultTooltip />
+                    </lvc:PieChart.DataTooltip>
+                </lvc:PieChart>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

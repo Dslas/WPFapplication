@@ -1,0 +1,38 @@
+﻿<Window x:Class="Diplom.ExecutorsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Diplom"
+        mc:Ignorable="d"
+        Title="Исполнители" Height="500" Width="1080" ResizeMode="CanResizeWithGrip" Activated="Window_Activated" Icon="Image/icon-list-text.png">
+    <StackPanel>
+        <StackPanel Orientation="Horizontal">
+            <Button Content="Добавить" Name="btnSelectService" Click="btnSelectService_Click" Width="80" Height="30" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <Button Content="Отмена Фильтра" Name="btnSelectFilter" Width="100" Height="30" VerticalAlignment="Top" Click="btnSelectFilter_Click"/>
+
+            <TextBlock Text="Категория: " Margin="10,0,0,0" VerticalAlignment="Top"/>
+            <ComboBox Name="comboCategory" Width="120" SelectionChanged="ComboBox_SelectionChanged" Margin="5,0,0,0"/>
+
+            <TextBlock Text="Статус: " Margin="10,0,0,0" VerticalAlignment="Top"/>
+            <ComboBox Name="comboStatus" Width="120" SelectionChanged="ComboBox_SelectionChanged" Margin="5,0,0,0"/>
+        </StackPanel>
+
+        <DataGrid Name="dgService" AutoGenerateColumns="False" SelectionChanged="dgService_SelectionChanged" LoadingRow="DataGridAdmin_LoadingRow" >
+            <DataGrid.Columns>
+                <DataGridTextColumn Width="*" Binding="{Binding FIO}" Header="ФИО"/>
+                <DataGridTextColumn Width="*" Binding="{Binding Position}" Header="Должность"/>
+                <DataGridTextColumn Width="*" Binding="{Binding Phone}" Header="Телефон"/>
+                <DataGridTextColumn Width="*" Binding="{Binding ExecutorCategory.Category}" Header="Категория"/>
+                <DataGridTextColumn Width="*" Binding="{Binding ExecutorStatus.Status}" Header="Статус"/>
+                <DataGridTemplateColumn Width="*">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="изменить" Name="btnSelectService" Click="btnSelectService_Click"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </StackPanel>
+</Window>

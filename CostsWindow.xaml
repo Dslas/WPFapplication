@@ -1,0 +1,33 @@
+﻿<Window x:Class="Diplom.CostsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Diplom"
+        mc:Ignorable="d"
+        Title="Затраты" Height="500" Width="1080" ResizeMode="CanResizeWithGrip" Activated="Window_Activated" Icon="Image/icon-list-text.png">
+    <StackPanel>
+        <StackPanel Orientation="Horizontal">
+            <Button Content="Добавить" Name="btnSelectService" Click="btnSelectService_Click" Width="80" Height="30" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <Button Content="Анализ Затрат" Name="btnSelectFilter"  Width="90" Height="30" VerticalAlignment="Top" Click="btnSelectFilter_Click"/>
+        </StackPanel>
+        <DataGrid Name="dgService" AutoGenerateColumns="False" SelectionChanged="dgService_SelectionChanged" LoadingRow="DataGridAdmin_LoadingRow" >
+            <DataGrid.Columns>
+                <DataGridTextColumn Width="*" Binding="{Binding Projects.Name}" Header="Наименование Проекта" MinWidth="20"/>
+                <DataGridTextColumn Width="*" Binding="{Binding TotalAmount}" Header="Сумма"/>
+                <DataGridTextColumn Width="*" Binding="{Binding Description}" Header="Описание"/>
+                <DataGridTextColumn Width="*" Binding="{Binding End_Date}" Header="Дата Окончания"/>
+                <DataGridTextColumn Width="*" Binding="{Binding Planned_Date}" Header="Плановая Дата"/>
+                <DataGridTextColumn Width="*" Binding="{Binding Last_Update}" Header="Дата Обновления"/>
+                <DataGridTextColumn Width="*" Binding="{Binding Payment_Date}" Header="Дата Платежа"/>
+                <DataGridTemplateColumn Width="*">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="изменить" Name="btnSelectService" Click="btnSelectService_Click"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </StackPanel>
+</Window>
